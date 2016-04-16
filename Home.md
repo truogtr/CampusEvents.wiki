@@ -4,7 +4,7 @@ I made some progress today. Changes are listed in the application_controller.rb 
 
 1. Styled events index
 
-2. Moved options bar out of application layout to prevent errors on access pages
+2. Moved options bar out of application layout to prevent errors on access pages. I prevent the options bar from appearing on the new users page (when user is making an account and therefore not logged in) by using layout :resolve_layout, and then setting the layout separately depending on the action (see private method in controller).
 
 3. Completed password validation
 
