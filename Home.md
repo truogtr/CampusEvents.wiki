@@ -20,7 +20,13 @@ before starting server
 to stop run:
 rake sunspot:solr:stop
 
-
 if not working try running
 rake sunspot:reindex
 and restarting the server
+
+6. Completed CRUD for Users and Events
+The hard part was dealing with the password field.
+As I understand it, our encryption gem forces the validation of a password on update and create. Therefore, when updating only non-password fields, the model would complain that the password is not valid, even though we aren't updating it. So to fix it, I had to figure out a way to communicate between the controller and the model. I did this with a skip_val variable (see User controller and model). Basically, the functionality is that when updating non password fields, the validation is turned off.
+I broke updating accounts into three parts, only one of which can be done at a time: update general info, update picture, and update password.
+
+CRUD for events was pretty straightforward.
