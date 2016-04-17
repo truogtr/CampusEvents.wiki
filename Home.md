@@ -2,7 +2,7 @@ Jamie:
 
 I made some progress today. Changes are listed in the application_controller.rb file, but not that I realize I can use the projects wiki, I'll post them here as well. See below.
 
-1. Styled events index
+1. Styled events index and 'edit user profile' page
 
 2. Moved options bar out of application layout to prevent errors on access pages. I prevent the options bar from appearing on the new users page (when user is making an account and therefore not logged in) by using layout :resolve_layout, and then setting the layout separately depending on the action (see private method in controller).
 
@@ -30,3 +30,6 @@ As I understand it, our encryption gem forces the validation of a password on up
 I broke updating accounts into three parts, only one of which can be done at a time: update general info, update picture, and update password.
 
 CRUD for events was pretty straightforward.
+
+7. Added Pagination
+My solution is messy. basically, combining pagination with searching and filtering was difficult because the category/search term and the corresponding events needs to be maintained across page switches. Since I couldn't figure out how to pass an array along with a redirect call I basically had to duplicate the events Index page for filtering and searching, violating the DRY principle. However, from a user's perspective pagination works as one would expect. I set 5 results per page for testing, but we should probably change it back to 10.
